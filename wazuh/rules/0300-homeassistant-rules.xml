@@ -12,7 +12,7 @@
   <rule id="100400" level="10">
     <decoded_as>homeassistant-http-ban</decoded_as>
     <description>Home Assistant invalid authentication (ban component)</description>
-    <group>homeassistant,auth,failed,scan,</group>
+    <group>homeassistant,auth,failed,scan,authentication_failed,</group>
     <options>no_email_alert</options>
   </rule>
 
@@ -21,7 +21,7 @@
     <if_matched_sid>100400</if_matched_sid>
     <same_srcip/>
     <description>Home Assistant brute force suspected (same IP)</description>
-    <group>homeassistant,auth,bruteforce,critical,</group>
+    <group>homeassistant,auth,bruteforce,critical,authentication_failures,</group>
   </rule>
 
   <!-- Real correlation: UniFi probe 8123 + HA brute force -->
@@ -38,7 +38,7 @@
   <rule id="100420" level="8">
     <decoded_as>homeassistant-auth-failed</decoded_as>
     <description>Home Assistant invalid authentication (http/auth)</description>
-    <group>homeassistant,auth,failed,</group>
+    <group>homeassistant,auth,failed,authentication_failed,</group>
     <options>no_email_alert</options>
   </rule>
 
@@ -46,7 +46,7 @@
     <if_matched_sid>100420</if_matched_sid>
     <same_srcip/>
     <description>Home Assistant repeated invalid authentication (same IP)</description>
-    <group>homeassistant,auth,bruteforce,</group>
+    <group>homeassistant,auth,bruteforce,authentication_failures,</group>
   </rule>
 
 </group>

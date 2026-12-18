@@ -4,21 +4,21 @@
     <decoded_as>synology-dsm-auth</decoded_as>
     <match>signed in to [DSM]</match>
     <description>Synology DSM login success</description>
-    <group>synology,auth,success,</group>
+    <group>synology,auth,success,authentication_success,</group>
   </rule>
 
   <rule id="100201" level="12">
     <decoded_as>synology-dsm-auth</decoded_as>
     <match>failed to sign in to [DSM]</match>
     <description>Synology DSM login failure</description>
-    <group>synology,auth,failed,critical,</group>
+    <group>synology,auth,failed,critical,authentication_failed,</group>
   </rule>
 
   <rule id="100210" level="15" frequency="5" timeframe="300">
     <if_matched_sid>100201</if_matched_sid>
     <same_srcip/>
     <description>Synology brute force suspected (same IP)</description>
-    <group>synology,auth,bruteforce,critical,</group>
+    <group>synology,auth,bruteforce,critical,authentication_failures,</group>
   </rule>
 
   <rule id="100220" level="16" frequency="3" timeframe="300">
@@ -27,7 +27,7 @@
     <same_srcip/>
     <same_user/>
     <description>Synology DSM success after 2+ fails (same user+IP within 5m) - possible compromise</description>
-    <group>synology,auth,compromise,critical,</group>
+    <group>synology,auth,compromise,critical,authentication_success,</group>
   </rule>
 
 </group>
