@@ -16,8 +16,14 @@ from pathlib import Path
 REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
 SOURCE_FILES = {
     "unifi": {
-        "rules": ("wazuh/rules/0100-unifi-rules.xml",),
-        "decoders": ("wazuh/decoders/0100-unifi-decoders.xml",),
+        "rules": (
+            "wazuh/rules/0100-unifi-rules.xml",
+            "wazuh/rules/0101-unifi-network-cef.xml",
+        ),
+        "decoders": (
+            "wazuh/decoders/0100-unifi-decoders.xml",
+            "wazuh/decoders/0101-unifi-network-cef.xml",
+        ),
     },
     "synology": {
         "rules": ("wazuh/rules/0200-synology-rules.xml",),

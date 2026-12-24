@@ -154,6 +154,7 @@ does not depend on one final SID.
 | 100302–100305 | 13–14 | CEF targeting SSH, Home Assistant, Synology, or HTTPS | Production-confirmed |
 | 100306 / 100307 | 15 | Repeated Home Assistant or Synology CEF targeting | Production-confirmed; service-wide threshold |
 | 100310 | 15 | Same source targeting different destination ports | Production-confirmed |
+| 100311 | 5 | UniFi Network CEF `Threat Detected` (Security event 200); no block or scan correlation | Production logtest-confirmed on UCG Ultra and Wazuh 4.14.12 |
 | 100200 / 100201 | 3 / 12 | Synology login success or failure | Production-confirmed |
 | 100210 | 15 | Five Synology failures from one source | Authentic repeated production sample PENDING |
 | 100220 | 16 | Two failures then success for the same user and source | Production-confirmed |

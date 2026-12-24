@@ -1,0 +1,4 @@
+<decoder name="unifi-network-threat-detected">
+  <program_name type="pcre2">^CEF$</program_name>
+  <prematch type="pcre2">^\s*(?:CEF:\s*)?0\|Ubiquiti\|UniFi Network\|[^|]+\|200\|Threat Detected\|(?:10|[0-9])\|(?:[^|]*\s)?UNIFIcategory=Security(?:\s|$)</prematch>
+</decoder>

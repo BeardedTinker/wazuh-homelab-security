@@ -20,6 +20,7 @@ the source you actually use.
 | Source | Manager decoder | Manager rules | Collection input | Setup status |
 |---|---|---|---|---|
 | UniFi | `wazuh/decoders/0100-unifi-decoders.xml` | `wazuh/rules/0100-unifi-rules.xml` | `wazuh/ossec.conf.snippets/0200-localfiles-unifi.xml` | Requires an external syslog route to `/var/log/unifi.log` |
+| UniFi Network CEF event 200 | `wazuh/decoders/0101-unifi-network-cef.xml` | `wazuh/rules/0101-unifi-network-cef.xml` | Same UniFi snippet; install once | Uses the same syslog route; see the [UniFi guide](unifi/README.md) to choose the matching format |
 | Synology | `wazuh/decoders/0200-synology-decoders.xml` | `wazuh/rules/0200-synology-rules.xml` | `wazuh/ossec.conf.snippets/0300-localfiles-synology.xml` | Requires an external syslog route to `/var/log/synology.log` |
 | Home Assistant | `wazuh/decoders/0300-homeassistant-decoders.xml` | `wazuh/rules/0300-homeassistant-rules.xml` | `wazuh/ossec.conf.snippets/0400-localfiles-journald.xml` | Journald input belongs on the emitting agent or in its shared agent configuration |
 | SafeLine | Built-in Wazuh JSON decoder | `wazuh/rules/0480-safeline-rules.xml` | `wazuh/ossec.conf.snippets/0450-localfiles-safeline.xml` | The `0480` prefix loads after built-in parent rule `86600`; follow `safeline/README.md` |

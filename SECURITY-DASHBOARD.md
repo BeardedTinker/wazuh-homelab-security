@@ -84,6 +84,13 @@ Useful for:
 
 ---
 
+## UniFi Network threat detections
+
+Use `rule.id:100311` in a separate count or timeline to show indexed UniFi
+Network `Threat Detected` events. This filter counts detections only, not
+firewall blocks or port scans. Keep it separate from source and destination-port
+panels because the decoder does not extract those fields.
+
 ## Top attacked services
 
 Shows which ports or services are most frequently targeted.
