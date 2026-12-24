@@ -1,7 +1,7 @@
 # UniFi telemetry setup
 
 This guide connects supported UniFi security events to the Wazuh 4.14.9
-baseline in this repository. It documents two distinct input formats. Confirm
+baseline in this repository. It documents three distinct input formats. Confirm
 which format you actually receive before installing the decoder and rules.
 
 Follow the backup, validation, restart, and rollback gates in
@@ -10,7 +10,7 @@ other telemetry source.
 
 ## Supported input contracts
 
-### UniFi CEF IDS/IPS events
+### Legacy UCG Ultra CEF IDS/IPS events
 
 The `unifi-ucg-cef` decoder supports the production-tested UCG Ultra CEF
 format. It currently requires:
@@ -34,6 +34,18 @@ It extracts these Wazuh fields:
 This is not a generic decoder for every UniFi gateway or every valid CEF field
 ordering. A different device product string or extension order requires a new
 sanitized sample and decoder regression test before compatibility is claimed.
+
+### UniFi Network CEF threat detections
+
+The `unifi-network-threat-detected` decoder matches `Security` events named
+`Threat Detected` (CEF ID `200`) with the product header
+`CEF: 0|Ubiquiti|UniFi Network|`. `UniFi Network` is the CEF product name, not a
+gateway model. This format was verified on UCG Ultra with Wazuh 4.14.12; other
+gateway models have not been verified.
+
+Rule `100311` records a level-5 detection in the `unifi` group. It does not
+assert that traffic was blocked, extract source or port fields, or feed the
+legacy IDS/IPS correlation rules. Client and Internet events do not match.
 
 ### Raw WAN_LOCAL firewall events
 
@@ -92,7 +104,7 @@ Compare a received event with the sanitized scenarios under
 CEF product string and key order or the raw `WAN_LOCAL` markers described
 above.
 
-If neither contract matches, stop. Capture the minimum required event fields,
+If none of the contracts matches, stop. Capture the minimum required event fields,
 sanitize addresses and identifiers, and add a regression scenario before
 changing the decoder.
 
@@ -110,6 +122,11 @@ sudo install -o root -g wazuh -m 0640 \
   wazuh/rules/0100-unifi-rules.xml \
   /var/ossec/etc/rules/0100-unifi-rules.xml
 ```
+
+For the UniFi Network CEF contract, install `0101-unifi-network-cef.xml` from
+`wazuh/decoders/` and `wazuh/rules/` into their corresponding manager directories
+with the same ownership and permissions. This pair can be installed alongside
+the legacy pair if both formats are received.
 
 Merge the following fragment inside the manager's existing `<ossec_config>`
 exactly once:
@@ -156,6 +173,7 @@ The installed rules cover:
 - raw WAN_LOCAL drops and high-rate same-source probing (`100110`-`100150`)
 - CEF IDS/IPS events and targeted services (`100300`-`100307`)
 - same-source, multi-port reconnaissance (`100310`)
+- UniFi Network CEF `Threat Detected` (`100311`)
 
 Some correlations require several events within their configured timeframe.
 Use the multi-line scenarios under `samples/unifi/` rather than judging those
@@ -176,6 +194,11 @@ not restart until validation passes.
 Compare the complete sanitized message shape with the supported contracts. The
 most common causes are a different CEF product string, different extension key
 ordering, or a raw firewall format without the tested `WAN_LOCAL` markers.
+
+An active syslog stream does not guarantee alerts: Wazuh may archive received
+messages that do not match a decoder or rule. Check a received line with
+`wazuh-logtest`, then confirm that a new matching event reaches `wazuh-alerts-*`.
+Logtest alone does not write an alert to the index.
 
 ### Decoder matches but a correlation rule does not
 

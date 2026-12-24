@@ -1,0 +1,7 @@
+<group name="local,unifi_ids,">
+  <rule id="100311" level="5">
+    <decoded_as>unifi-network-threat-detected</decoded_as>
+    <description>UniFi Network detected a threat (CEF event 200)</description>
+    <group>unifi,ids,unifi_network_threat_detected,</group>
+  </rule>
+</group>

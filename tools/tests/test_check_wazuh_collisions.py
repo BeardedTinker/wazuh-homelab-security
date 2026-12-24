@@ -42,6 +42,14 @@ class CollisionCheckerTest(unittest.TestCase):
             '<decoder name="unifi-test"><prematch>test</prematch></decoder>\n',
             encoding="utf-8",
         )
+        (self.repository / checker.SOURCE_FILES["unifi"]["rules"][1]).write_text(
+            '<group name="test,"><rule id="100311" level="5" /></group>\n',
+            encoding="utf-8",
+        )
+        (self.repository / checker.SOURCE_FILES["unifi"]["decoders"][1]).write_text(
+            '<decoder name="unifi-network-threat-detected"><prematch>test</prematch></decoder>\n',
+            encoding="utf-8",
+        )
 
     def tearDown(self) -> None:
         self.temporary.cleanup()
@@ -57,7 +65,7 @@ class CollisionCheckerTest(unittest.TestCase):
     def test_clean_installation_passes(self) -> None:
         report = self.check()
         self.assertTrue(report.passed)
-        self.assertEqual(2, len(report.candidates))
+        self.assertEqual(4, len(report.candidates))
 
     def test_different_file_collisions_fail(self) -> None:
         (self.wazuh / "etc" / "rules" / "local_rules.xml").write_text(
