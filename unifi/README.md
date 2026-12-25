@@ -76,6 +76,24 @@ CEF. See Ubiquiti's current
 documentation because menu names and available categories can change between
 UniFi Network versions.
 
+### Enable export of firewall blocks to the gateway
+
+In the UniFi zone matrix, select the **External** row (source) and the
+**Gateway** column (destination). This is the
+[zone-based equivalent of `WAN_LOCAL`](https://help.ui.com/hc/en-us/articles/28223082254743-Migrating-to-Zone-Based-Firewalls-in-UniFi).
+In the filtered policy table, open the existing final **Block All** policy and
+confirm its source is **External** and its destination is **Gateway**. The
+matrix can show **Allow Return** for this pair because earlier policies permit
+return traffic before the final block policy catches unmatched traffic.
+
+Enable **Syslog Logging** on that policy if the option is available. Preserve
+the policy action and order. **Flow Logging** makes blocks visible in
+**Insights → Flows → Blocked**; a block visible there does not establish that
+the remote receiver got it. **Security Detections** in the SIEM export settings
+can continue to send CEF IDS alerts while policy syslog logging is off.
+
+### Confirm receipt at the syslog receiver
+
 The production deployment behind this repository uses `rsyslogd` as the only
 owner of UDP/514. It writes accepted UniFi events to:
 
@@ -180,6 +198,20 @@ Use the multi-line scenarios under `samples/unifi/` rather than judging those
 rules from a single event.
 
 ## Troubleshooting
+
+### CEF detections arrive but `WAN_LOCAL` drops disappear
+
+If this happens after a UniFi upgrade, check the **External → Gateway** block
+policy's **Syslog Logging** setting first. Cross-check a naturally occurring
+block using its timestamp and policy in **Insights → Flows → Blocked**, then
+look for the matching `WAN_LOCAL` line in `/var/log/unifi.log`. If the line is
+missing, check the policy logging and syslog transport before changing Wazuh.
+
+If the line arrives, confirm that a new alert reaches `wazuh-alerts-*` with
+`decoder.name:unifi-wan-local`. Rule `100110` is the base rule; a more specific
+rule can appear as the final alert. If you use the Home Assistant adapter,
+check **Wazuh WAN_LOCAL Drops 24h** after its next refresh. CEF event `200`
+(rule `100311`) is a separate signal and does not verify this path.
 
 ### `Parent decoder name invalid: 'kernel'`
 
